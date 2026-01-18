@@ -1,5 +1,5 @@
 {
-  "name": "package.json",
+  "name": "vue3-vite-starter",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -14,15 +14,20 @@
     "type-check": "vue-tsc --build"
   },
   "dependencies": {
-    "vue": "^3.5.26"
+    "@tailwindcss/vite": "^4.1.18",
+    "tailwindcss": "^4.1.18",
+    "vue": "^3.5.26",
+    "vue-star-rating": "^2.1.0"
   },
   "devDependencies": {
+    "@iconify/json": "^2.2.429",
     "@tsconfig/node24": "^24.0.3",
     "@types/node": "^24.10.4",
     "@vitejs/plugin-vue": "^6.0.3",
     "@vue/tsconfig": "^0.8.1",
     "npm-run-all2": "^8.0.4",
     "typescript": "~5.9.3",
+    "unplugin-icons": "^23.0.1",
     "vite": "^7.3.0",
     "vite-plugin-vue-devtools": "^8.0.5",
     "vue-tsc": "^3.2.2"

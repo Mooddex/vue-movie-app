@@ -7,5 +7,8 @@
     {
       "path": "./tsconfig.app.json"
     }
-  ]
+  ],
+   "types": [
+      "unplugin-icons/types/vue"
+    ],
 }
