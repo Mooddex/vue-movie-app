@@ -5,7 +5,8 @@ import vue from "@vitejs/plugin-vue";
 import vueDevTools from "vite-plugin-vue-devtools";
 import tailwindcss from "@tailwindcss/vite";
 import Icons from "unplugin-icons/vite";
-import StarRating from 'vue-star-rating'
+import Components from 'unplugin-vue-components/vite';
+import IconsResolver from 'unplugin-icons/resolver';
 
 
 // https://vite.dev/config/
@@ -15,6 +16,17 @@ export default defineConfig({
     vueDevTools(),
     tailwindcss(),
     Icons({ compiler: "vue3", autoInstall: true }),
+    Components({
+      // Options for unplugin-vue-components
+      dts: true, // Enables the generation of a TypeScript declaration file (components.d.ts)
+      resolvers: [
+        IconsResolver({
+          prefix: 'i', // Optional: component prefix, e.g., <i-mdi-home />
+          // alias: { ... } // Optional: aliases for collections
+        }),
+      ],
+    }),
+
   ],
   resolve: {
     alias: {

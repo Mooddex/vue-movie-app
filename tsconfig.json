@@ -7,8 +7,12 @@
     {
       "path": "./tsconfig.app.json"
     }
-  ],
-   "types": [
-      "unplugin-icons/types/vue"
-    ],
+  ], 
+  "compilerOptions": {
+     "target": "ESNext",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["ESNext", "DOM"],
+    
+  }
 }
