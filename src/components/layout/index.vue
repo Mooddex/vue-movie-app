@@ -1,8 +1,8 @@
 <script setup>
 import { useData } from '@/composables/data';
 import Card from '../common/card.vue';
-import  AddNewMovie from '../movies/forms/AddNewMovie.vue';
-import DialogComponent from '../common/dialog.vue'; // Renamed import
+import DialogComponent from '../common/dialog.vue'; 
+import { Button } from 'primevue';
 const {isLoading, movies, getMovies, isEmbty} = useData();
 
 </script>
@@ -10,8 +10,8 @@ const {isLoading, movies, getMovies, isEmbty} = useData();
 <template>
   <div class=" flex flex-col  items-center ">
     <h1 class="text-4xl font-bold text-mainCol">Movies Rating App</h1>
-    <div class=" ml-auto mt-2">
-      <button @click="getMovies">Get Movies</button>
+    <div class=" ml-auto space-x-2">
+      <Button @click="getMovies">Get Movies</button>
       <DialogComponent  />
     </div>
     <div v-show="isLoading" class="justify-center flex">
@@ -25,6 +25,5 @@ const {isLoading, movies, getMovies, isEmbty} = useData();
     class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 ">
         <Card :movie="movie"  />
     </div>
-    <AddNewMovie></AddNewMovie>
   </div>
 </template>

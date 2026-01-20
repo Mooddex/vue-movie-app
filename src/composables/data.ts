@@ -12,6 +12,7 @@ export function useData() {
       const { data } = await supabase.from("movies").select();
       movies.value = data || [];
       isLoading.value = false;
+      console.log(movies.value)
     } catch (error) {console.log(error)};
   };
   
