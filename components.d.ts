@@ -11,9 +11,11 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    AddMovie: typeof import('./src/components/movies/AddMovie.vue')['default']
     AddNewMovie: typeof import('./src/components/movies/forms/AddNewMovie.vue')['default']
     Card: typeof import('./src/components/common/card.vue')['default']
-    Dialog: typeof import('./src/components/common/dialog.vue')['default']
+    Dialog: typeof import('./src/components/movies/dialog.vue')['default']
+    EditMovie: typeof import('./src/components/movies/EditMovie.vue')['default']
     Layout: typeof import('./src/components/layout/index.vue')['default']
   }
 }

@@ -1,10 +1,14 @@
 <script setup>
 import { useData } from '@/composables/data';
 import Card from '../common/card.vue';
-import DialogComponent from '../common/dialog.vue'; 
+import DialogComponent from '../movies/AddMovie.vue'; 
 import { Button } from 'primevue';
+import { onMounted } from 'vue';
 const {isLoading, movies, getMovies, isEmbty} = useData();
 
+onMounted(()=>{
+  getMovies();
+});
 </script>
 
 <template>
@@ -20,10 +24,12 @@ const {isLoading, movies, getMovies, isEmbty} = useData();
     <div v-show="isEmbty" class="justify-center flex">
       no movies to show
     </div>
-    <div
-    v-for="movie in movies" :key="movie.id" 
-    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 ">
-        <Card :movie="movie"  />
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">  
+<div 
+v-for="movie in movies" :key="movie.id" >
+     <Card :movie="movie"  />
     </div>
+    </div>
+  
   </div>
 </template>
